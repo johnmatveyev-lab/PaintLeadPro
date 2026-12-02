@@ -11,12 +11,11 @@
     "test:all": "vitest run && playwright test"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.21.0",
-    "twilio": "^4.23.0",
-    "@supabase/supabase-js": "^2.39.8"
+    "@supabase/supabase-js": "^2.39.8",
+    "twilio": "^6.3.1"
   },
   "devDependencies": {
-    "vitest": "^2.1.8",
-    "@playwright/test": "^1.49.1"
+    "@playwright/test": "^1.49.1",
+    "vitest": "^5.1.2"
   }
 }

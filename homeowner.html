@@ -133,6 +133,8 @@
     </div>
   </header>
 
+  <main id="main-content">
+
   <!-- Hero Section (Redesigned with video) -->
   <section class="py-12 md:py-16 border-b border-slate-200/80 relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -203,7 +205,7 @@
             </div>
 
             <!-- Invisible range input control slider -->
-            <input type="range" min="0" max="100" value="50" id="before-after-range" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30" oninput="updateBeforeAfterSlider(this.value)">
+            <input type="range" min="0" max="100" value="50" id="before-after-range" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30" oninput="updateBeforeAfterSlider(this.value)" aria-label="Before and after comparison slider">
 
             <!-- Upload file picker overlay mask -->
             <div id="upload-mask" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 transition-all hover:bg-slate-900/70 cursor-pointer z-10 hidden">
@@ -227,7 +229,7 @@
           <div class="mt-4 flex justify-between items-center gap-4 flex-wrap">
             <label class="bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-semibold text-xs py-2 px-4 rounded-lg cursor-pointer border border-slate-200 transition-colors">
               📁 Upload New House Photo
-              <input type="file" id="visualizer-upload" accept="image/*" class="hidden" onchange="handleImageUpload(this)">
+              <input type="file" id="visualizer-upload" accept="image/*" class="hidden" onchange="handleImageUpload(this)" aria-label="Upload a photo of your home">
             </label>
             <span class="text-[10px] text-slate-500 font-medium">← Drag slider back & forth to compare →</span>
           </div>
@@ -344,7 +346,7 @@
             
             <div class="space-y-4 pt-2">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Project Category</label>
+                <label for="funnel-scope-select" class="block text-xs font-semibold text-slate-700 mb-1.5">Project Category</label>
                 <select id="funnel-scope-select" class="glass-input w-full p-3.5 rounded-xl text-xs focus:outline-none focus:border-brand-accent text-slate-800" onchange="updateDefaultVisualizerImg(this.value)">
                   <option value="exterior" selected>🏠 Whole Siding (House Exterior)</option>
                   <option value="interior">🚪 Room Walls (Interior Repaint)</option>
@@ -399,7 +401,7 @@
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">How quickly do you need this painted?</label>
+                <label for="funnel-timeline-select" class="block text-xs font-semibold text-slate-700 mb-1.5">How quickly do you need this painted?</label>
                 <select id="funnel-timeline-select" class="glass-input w-full p-3.5 rounded-xl text-xs focus:outline-none focus:border-brand-accent text-slate-800">
                   <option value="Immediate" selected>⚡ ASAP (Need quotes this week)</option>
                   <option value="Next Month">📅 Next Month</option>
@@ -425,23 +427,23 @@
             
             <div class="space-y-4 pt-2">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Property Street Address (For satellite square footage checks)</label>
+                <label for="funnel-address" class="block text-xs font-semibold text-slate-700 mb-1">Property Street Address (For satellite square footage checks)</label>
                 <input type="text" id="funnel-address" required placeholder="124 Main Street, Greenville, SC" class="glass-input w-full p-3.5 rounded-xl text-xs focus:outline-none focus:border-brand-accent text-slate-800">
               </div>
 
               <div class="grid grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Your Full Name</label>
+                  <label for="funnel-name" class="block text-xs font-semibold text-slate-700 mb-1">Your Full Name</label>
                   <input type="text" id="funnel-name" required placeholder="David Henderson" class="glass-input w-full p-3.5 rounded-xl text-xs focus:outline-none focus:border-brand-accent text-slate-800">
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile Phone (For SMS confirmations)</label>
+                  <label for="funnel-phone" class="block text-xs font-semibold text-slate-700 mb-1">Mobile Phone (For SMS confirmations)</label>
                   <input type="tel" id="funnel-phone" required placeholder="(864) 555-0199" class="glass-input w-full p-3.5 rounded-xl text-xs focus:outline-none focus:border-brand-accent text-slate-800">
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+                <label for="funnel-email" class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
                 <input type="email" id="funnel-email" required placeholder="david@company.com" class="glass-input w-full p-3.5 rounded-xl text-xs focus:outline-none focus:border-brand-accent text-slate-800">
               </div>
             </div>
@@ -590,7 +592,7 @@
 
       <!-- Footer Input -->
       <div class="p-3 border-t border-slate-100 flex gap-2 items-center bg-white">
-        <input type="text" id="chat-input" placeholder="Type color name or question..." class="flex-grow glass-input p-2.5 rounded-xl text-xs focus:outline-none focus:border-brand-accent text-slate-800" onkeydown="if(event.key === 'Enter') sendChatMessage()">
+        <input type="text" id="chat-input" placeholder="Type color name or question..." class="flex-grow glass-input p-2.5 rounded-xl text-xs focus:outline-none focus:border-brand-accent text-slate-800" onkeydown="if(event.key === 'Enter') sendChatMessage()" aria-label="Ask the color assistant a question">
         <button onclick="sendChatMessage()" class="bg-slate-900 hover:bg-slate-800 text-brand-accent p-2.5 rounded-xl transition font-bold text-xs">
           Send
         </button>
@@ -599,6 +601,8 @@
   </div>
 
   <!-- Footer -->
+  </main>
+
   <footer class="bg-slate-950 border-t border-slate-900 py-12 text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
       
